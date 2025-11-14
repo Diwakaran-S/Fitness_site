@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+  <div class="container">
+    <div class="back-button-container">
+      <a href="/" class="back-button">&#8592; Back</a>
+    </div>
+    <h1>Fitness Dashboard</h1>
+
+    <div class="form-section">
+      
+      <input type="hidden" id="workoutId">
+      <input type="text" id="name" placeholder="Exercise Name" required>
+      <input type="number" id="duration" placeholder="Duration (mins)" required>
+      <input type="number" id="calories" placeholder="Calories Burned" required>
+      <button onclick="addOrUpdateWorkout()">Save</button>
+    </div>
+
+    <hr>
+
+    <h2>My Workouts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Exercise</th>
+          <th>Duration</th>
+          <th>Calories</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="workoutTable"></tbody>
+    </table>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
